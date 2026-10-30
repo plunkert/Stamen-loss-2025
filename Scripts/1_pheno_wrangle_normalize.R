@@ -315,7 +315,7 @@ si_ss_hist <- ggplot(dat.si, aes(x = short_stamen_number)) +
 # Make multipanel figure with all the histograms!!!
 
 histograms <- plot_grid(tk_ss_hist, si_ss_hist, tk_ov_hist, si_ov_hist, ncol = 2,
-                        tk_ft_hist, si_ft_hist, labels = "AUTO", label_size=18, align="hv")
+                        tk_ft_hist, si_ft_hist, labels = "auto", label_size=18, align="hv")
 
 save_plot("./Results/all_histograms.svg", plot=histograms, base_width = 8, base_height = 10)
 

@@ -13,7 +13,7 @@ dat.si <- read.cross("csvs", genotypes=c("a","b"),
                      phefile= "./Data/belm_roda_pheno_geno/wrangled_belm_roda_phenos.csv",
                      na.strings=c("NA","-"))
 
-dat.tk <-read.cross("csv", "./Data/tsu_kas_pheno_geno/", file = "Tsu_Kas_Rqtl_format.csv",
+dat.tk <-read.cross("csv", "./Data/tsu_kas_pheno_geno", file = "Tsu_Kas_Rqtl_format.csv",
                     genotypes=c("AA", "BB"), na.strings=c("NA","-"))
 
 # tell Rqtl it's RILs from a two-parent cross
@@ -138,6 +138,10 @@ find.marker(dat.tk.calc, chr=4, pos=84)
 find.marker(dat.tk.calc, chr=3, pos=71)
 
 
+
+
+
+
 # Explore variation in max.qtl parameter with significance threshold = 0.05
 pdf("./Results/vary_max_qtl_tk_mean_ss_0.01.pdf")
 par(mfrow = c(4, 3))
@@ -250,7 +254,7 @@ tk_norm_table <- stepwiseStats(cross=dat.tk.calc, model.in=step.out.norm.tk.01, 
 
 tk_ov_table <- stepwiseStats(cross=dat.tk.calc, model.in=step.out.ov.tk.01, phe="mean_ov_num")
 
-tk_ft_table <- stepwiseStats(cross=dat.tk.calc, model.in=step.out.ov.tk.01, phe="ft_raw")
+tk_ft_table <- stepwiseStats(cross=dat.tk.calc, model.in=step.out.ft.tk.01, phe="ft_raw")
 
 
 # Add percent of parental divergence explained as 100 * 2*effect.estimate/(Sweden - Italy)
