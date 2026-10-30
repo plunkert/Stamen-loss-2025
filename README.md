@@ -15,13 +15,15 @@ Cite as: Plunkert M, Issaka Salia O, Woolcock E, Perez S, Conner J. 2026. bioRxi
 
 Directory 6_knockout_pheno_analyses contains scripts for analyzing phenotypes of TDNA insertional mutants. Phenotyping was completed in 4 separate rounds with slight differences in how raw data were recorded that require different data wrangling strategies, hence the separate scripts here. 
 
-7_genomic_region_figure.R produces a figure showing the genomic region from which candidate genes were selected.
+7_test_pleio.R tests whether separate QTLs or a single pleiotropic QTL contributes to each pair of traits that maps to chromosome 5 in Belm-12 x Roda-47. Use qtl2pleio package and visualize. 
 
-8_map_reads_call_vars.sh takes FASTQ data, maps to the TAIR10 reference genome, and calls variants. Input data are on SRA (BioProject PRJNA1468757).
+8_genomic_region_figure.R produces a figure showing the genomic region from which candidate genes were selected.
 
-9_shared_variants.sh performs some VCF filtering and finds homozygous variants that are found in stamen loss but not stamen retaining parents.
+9_map_reads_call_vars.sh takes FASTQ data, maps to the TAIR10 reference genome, and calls variants. Input data are on SRA (BioProject PRJNA1468757).
 
-10_shared_vars_snpEff.sh uses snpEff to predict effects of the shared variants on gene function.
+10_shared_variants.sh performs some VCF filtering and finds homozygous variants that are found in stamen loss but not stamen retaining parents.
+
+11_shared_vars_snpEff.sh uses snpEff to predict effects of the shared variants on gene function.
 
 # Data
 
