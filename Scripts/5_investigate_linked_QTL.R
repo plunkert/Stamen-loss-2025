@@ -83,7 +83,7 @@ chr5_boxplot = tk.dat %>%
   # Labels
   scale_x_discrete(name = 'Genotype at 5@2.8 and 5@9.8 QTLs') +
   scale_y_continuous(
-    name = 'RIL Short Stamen Number', limits=c(0.3, 2.2)
+    name = 'RIL Short Stamen Number', limits=c(0.2, 2.2)
   ) +
   # Style
   scale_fill_manual(values = c("#88CCEE", "#44AA99", "#DDCC77", "#882255")) +
@@ -101,6 +101,7 @@ TukeyHSD(aov(data=tk.dat, mean_ss_num ~ chr1_geno_known))
 TukeyHSD(aov(data=tk.dat, mean_ss_num ~ chr5_geno_known))
 # letters on chr5 boxplot are a, b, b, b
 
-svg("./Results/linked_qtl_boxplots.svg", width=12, height=7)
-ggarrange(chr1_boxplot, chr5_boxplot)
+# make fig for chr 5
+svg("./Results/tk_linked_chr5_qtl_boxplots.svg", width=7, height=5)
+chr5_boxplot
 dev.off()

@@ -16,6 +16,7 @@ theme_update(panel.grid.major = element_blank(),
              strip.background = element_blank(),
              legend.position = "none")
 
+svg("../Results/genomic_region.svg", width=12, height=7)
 ggplot(dat, aes(xmin = start, xmax = end, y = molecule, fill = type, color = type))+
  geom_gene_arrow(arrowhead_width=grid::unit(0, "mm"), arrowhead_height=grid::unit(0, "mm")) + 
 #  geom_feature(
@@ -23,7 +24,7 @@ ggplot(dat, aes(xmin = start, xmax = end, y = molecule, fill = type, color = typ
 #    aes(x = position, y = molecule))+
   geom_blank(data=dat)+
   scale_x_continuous(limits=c(300000, 3.5e6))+
-  ggrepel::geom_text_repel(aes(x = end - ((end-start)/2), y = molecule, label = feature, angle = c(rep(90, 13),0,0)), size = 5, color = "black", 
+  ggrepel::geom_text_repel(aes(x = end - ((end-start)/2), y = molecule, label = feature, angle = c(rep(90, 13),0,0,0)), size = 5, color = "black", 
                            nudge_y = c(rep(c(0.3,-0.3), 6),0.3,0.15,0.15,0.15))+
   guides(fill = F) +
   scale_color_manual(aesthetics = c("fill", "color"), values = c("gene" = "red", "qtl" = "lightseagreen")) +
@@ -31,4 +32,4 @@ ggplot(dat, aes(xmin = start, xmax = end, y = molecule, fill = type, color = typ
                         axis.text = element_text(color="black", 
                                                    size=12))+
   labs(x="Genomic coordinate on TAIR10 chromosome 5 (bp)", y="", colour="black")
-
+dev.off()

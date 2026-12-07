@@ -250,7 +250,8 @@ ss_si_emm <- emmeans(ss_si_m, ~ parent) %>% as.data.frame()
 tk_ft_hist <- ggplot(dat.tk$pheno, aes(x = ft_raw)) +
   geom_histogram(color = "black", fill = "#81D4FA", binwidth=10) +
   labs(x = "Days to Flowering", y = "") +
-  ylim(c(0,180))+
+  ylim(c(0,180))+ 
+  xlim(c(10,140))+
   theme_minimal()+theme(axis.title = element_text(size = 18), axis.text= element_text(size = 14))+
   annotate("pointrange", x = ft_tk_emm[2,2], y = 150, xmin = ft_tk_emm[2,5], xmax = ft_tk_emm[2,6]) +
   annotate("text", x = ft_tk_emm[2,2], y = 170, label = "Tsu-1", size=6)+
@@ -271,6 +272,7 @@ tk_ss_hist <- ggplot(dat.tk$pheno, aes(x = mean_ss_num)) +
   geom_histogram(color = "black", fill = "#81D4FA", binwidth=0.2) +
   labs(x = "Short Stamen Number", y = "") +
   ylim(c(0,110))+
+  xlim(c(0,2.2))+
   theme_minimal()+theme(axis.title = element_text(size = 18), axis.text= element_text(size = 14))+
   annotate("pointrange", x = ss_tk_emm[2,2], y = 90, xmin = ss_tk_emm[2,5], xmax = ss_tk_emm[2,6]) +
   annotate("text", x = ss_tk_emm[2,2], y = 100, label = "Tsu-1", size=6)+
@@ -283,14 +285,14 @@ tk_ss_hist <- ggplot(dat.tk$pheno, aes(x = mean_ss_num)) +
 # 95% CI for Italy parent in Italy enviro: 102.531-105.823
 # 95% CI for Sweden parent in Italy enviro: 123.250-123.885
 si_ft_hist <- ggplot(dat.si, aes(x = IT_meandaystoflr)) +
-  geom_histogram(color = "black", fill = "#01579B", binwidth=2) +
+  geom_histogram(color = "black", fill = "#01579B", binwidth=5) +
   labs(x = "Days to Flowering (Italy Chamber)", y = "") +
-  ylim(c(0,180))+
+  xlim(c(10,140))+
   theme_minimal()+theme(axis.title = element_text(size = 18), axis.text= element_text(size = 14))+
   annotate("pointrange", x = 123.59, y = 140, xmin = 123.25, xmax = 123.885) +
-  annotate("text", x = 124.5, y = 148, label = "Roda-47", size=6)+
+  annotate("text", x = 135, y = 153, label = "Roda-47", size=6)+
   annotate("pointrange", x = 104.17, y = 140, xmin = 102.531, xmax = 105.823)+
-  annotate("text", x = 104.17, y = 148, label = "Belm-12", size=6)
+  annotate("text", x = 100, y = 153, label = "Belm-12", size=6)
 
 si_ov_hist <- ggplot(dat.si, aes(x = ril_ovule_num)) +
   geom_histogram(color = "black", fill = "#01579B", binwidth=5) +
@@ -305,7 +307,8 @@ si_ov_hist <- ggplot(dat.si, aes(x = ril_ovule_num)) +
 si_ss_hist <- ggplot(dat.si, aes(x = short_stamen_number)) +
   geom_histogram(color = "black", fill = "#01579B", binwidth=0.2) +
   labs(x = "Short Stamen Number", y = "") +
-  ylim(c(0,220))+
+  ylim(c(0,220))+ 
+  xlim(c(0,2.2))+
   theme_minimal()+theme(axis.title = element_text(size = 18), axis.text= element_text(size = 14))+
   annotate("pointrange", x = ss_si_emm[1,2], y = 196, xmin = ss_si_emm[1,5], xmax = ss_si_emm[1,6]) +
   annotate("text", x = ss_si_emm[1,2], y = 209, label = "Belm-12", size=6)+
@@ -351,15 +354,19 @@ si.map <- read.csv("./Data/belm_roda_pheno_geno/IT SW RIL genotypes.csv", header
 colnames(tk.map) <- c("marker", "chr", "cM")
 colnames(si.map) <- c("marker", "chr", "cM")
 
-# if marker name includes a C in Tsu Kas or an X in Belm Roda, remove it
-tk.map$marker <- gsub("C","",tk.map$marker)
-si.map$marker <- gsub("X","",si.map$marker)
+# if marker name includes a C or an X, remove it
+tk.map$marker <- gsub("C","", tk.map$marker)
+tk.map$marker <- gsub("X", "", tk.map$marker)
+si.map$marker <- gsub("X","", si.map$marker)
 
 # Now most of the markers are named as chromNum-bpPosition or chromNum_bpPosition
 # The markers whose names don't match that will be coerced to NA
 tk.map$bp <- substr(tk.map$marker, 3, nchar(tk.map$marker)) %>% as.numeric()
 si.map$bp <- substr(si.map$marker, 3, nchar(si.map$marker)) %>% as.numeric()
 
+# If a bp position is less than 100 then it is a mistake due to numbers in gene symbols
+tk.map$bp[which(tk.map$bp < 100)] <- NA
+si.map$bp[which(si.map$bp < 100)] <- NA
 
 # Subset to get chromosomes of interest
 tk.map.chr5 <- tk.map[which(tk.map$chr==5),]
